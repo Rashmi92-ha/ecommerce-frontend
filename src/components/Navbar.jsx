@@ -25,7 +25,7 @@ const Navbar = () => {
 
         <div className="flex items-center gap-5">
           <NavLink to="/" end className={linkClass}>
-            Home
+            Shop
           </NavLink>
           {isAdmin && (
             <NavLink to="/admin" className={linkClass}>
