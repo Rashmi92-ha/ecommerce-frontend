@@ -8,12 +8,14 @@ import ProductImage from "../components/ProductImage";
 import StatusBadge from "../components/StatusBadge";
 import OrderTimeline from "../components/OrderTimeline";
 import { formatDate, formatPrice, shortId } from "../utils/format";
+import { useAuth } from "../hooks/useAuth";
 
 const OrderDetails = () => {
   const { id } = useParams();
   const location = useLocation();
   const { data, loading, error, reload } = useFetch(getOrder, id);
   const [cancelling, setCancelling] = useState(false);
+  const { user } = useAuth();
 
   if (loading) return <Loader />;
 
@@ -33,6 +35,8 @@ const OrderDetails = () => {
 
   const order = data.data;
   const address = order.shippingAddress;
+  const ownerId = order.user?._id || order.user; // admins receive the populated user
+  const isOwner = ownerId === user.id;
 
   const handleCancel = async () => {
     if (!window.confirm("Cancel this order?")) return;
@@ -50,8 +54,11 @@ const OrderDetails = () => {
 
   return (
     <div className="space-y-5">
-      <Link to="/orders" className="text-sm font-medium text-indigo-600">
-        &larr; My orders
+      <Link
+        to={isOwner ? "/orders" : "/admin/orders"}
+        className="text-sm font-medium text-indigo-600"
+      >
+        &larr; {isOwner ? "My orders" : "All orders"}
       </Link>
 
       {location.state?.justPlaced && (
@@ -72,13 +79,18 @@ const OrderDetails = () => {
             <p className="text-sm text-gray-500">
               Placed on {formatDate(order.createdAt)}
             </p>
+            {!isOwner && order.user?.name && (
+              <p className="text-sm text-gray-500">
+                Customer: {order.user.name} ({order.user.email})
+              </p>
+            )}
           </div>
           <StatusBadge status={order.status} />
         </div>
         <div className="mt-6">
           <OrderTimeline status={order.status} />
         </div>
-        {order.status === "pending" && (
+        {order.status === "pending" && isOwner && (
           <button
             onClick={handleCancel}
             disabled={cancelling}
