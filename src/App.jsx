@@ -12,11 +12,16 @@ import Cart from "./pages/Cart";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
-import AdminDashboard from "./pages/AdminDashboard";
 import NotFound from "./pages/NotFound";
 import Checkout from "./pages/Checkout";
 import Orders from "./pages/Orders";
 import OrderDetails from "./pages/OrderDetails";
+import { Navigate } from "react-router";
+import AdminLayout from "./components/AdminLayout";
+import AdminProducts from "./pages/admin/AdminProducts";
+import AdminProductNew from "./pages/admin/AdminProductNew";
+import AdminProductEdit from "./pages/admin/AdminProductEdit";
+import AdminOrders from "./pages/admin/AdminOrders";
 
 const App = () => {
   const dispatch = useDispatch();
@@ -56,7 +61,13 @@ const App = () => {
           </Route>
 
           <Route element={<ProtectedRoute roles={["admin"]} />}>
-            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Navigate to="products" replace />} />
+              <Route path="products" element={<AdminProducts />} />
+              <Route path="products/new" element={<AdminProductNew />} />
+              <Route path="products/:id/edit" element={<AdminProductEdit />} />
+              <Route path="orders" element={<AdminOrders />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<NotFound />} />
