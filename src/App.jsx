@@ -5,7 +5,8 @@ import { loadUser } from "./redux/authSlice";
 import Navbar from "./components/Navbar";
 import Loader from "./components/Loader";
 import { ProtectedRoute, GuestRoute } from "./components/RouteGuards";
-import Home from "./pages/Home";
+import Products from "./pages/Products";
+import ProductDetails from "./pages/ProductDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
@@ -28,7 +29,8 @@ const App = () => {
       <Navbar />
       <main className="mx-auto max-w-6xl px-4 py-6">
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Products />} />
+          <Route path="/products/:id" element={<ProductDetails />} />
 
           <Route element={<GuestRoute />}>
             <Route path="/login" element={<Login />} />
