@@ -36,6 +36,11 @@ const Navbar = () => {
               </span>
             )}
           </NavLink>
+          {isAuthenticated && (
+            <NavLink to="/orders" className={linkClass}>
+              Orders
+            </NavLink>
+          )}
           {isAdmin && (
             <NavLink to="/admin" className={linkClass}>
               Admin
