@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import { logoutUser } from "../redux/authSlice";
 import { useAuth } from "../hooks/useAuth";
@@ -10,6 +10,7 @@ const linkClass = ({ isActive }) =>
 const Navbar = () => {
   const dispatch = useDispatch();
   const { user, isAuthenticated, isAdmin } = useAuth();
+  const totalItems = useSelector((state) => state.cart.totalItems);
 
   const handleLogout = () => {
     dispatch(logoutUser());
@@ -26,6 +27,14 @@ const Navbar = () => {
         <div className="flex items-center gap-5">
           <NavLink to="/" end className={linkClass}>
             Shop
+          </NavLink>
+          <NavLink to="/cart" className={linkClass}>
+            Cart
+            {isAuthenticated && totalItems > 0 && (
+              <span className="ml-1 rounded-full bg-indigo-600 px-1.5 py-0.5 text-xs text-white">
+                {totalItems}
+              </span>
+            )}
           </NavLink>
           {isAdmin && (
             <NavLink to="/admin" className={linkClass}>

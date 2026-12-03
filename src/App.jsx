@@ -2,11 +2,13 @@ import { useEffect } from "react";
 import { Routes, Route } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { loadUser } from "./redux/authSlice";
+import { fetchCart } from "./redux/cartSlice";
 import Navbar from "./components/Navbar";
 import Loader from "./components/Loader";
 import { ProtectedRoute, GuestRoute } from "./components/RouteGuards";
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
+import Cart from "./pages/Cart";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
@@ -21,6 +23,11 @@ const App = () => {
   useEffect(() => {
     if (token && !user) dispatch(loadUser());
   }, [dispatch]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Whenever a user is logged in (login or refresh), load their cart
+  useEffect(() => {
+    if (user) dispatch(fetchCart());
+  }, [user, dispatch]);
 
   if (!initialized) return <Loader />;
 
@@ -38,6 +45,7 @@ const App = () => {
           </Route>
 
           <Route element={<ProtectedRoute />}>
+            <Route path="/cart" element={<Cart />} />
             <Route path="/profile" element={<Profile />} />
           </Route>
 
