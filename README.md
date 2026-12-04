@@ -51,5 +51,9 @@ src/
 - Server is the source of truth for cart totals and order prices
 - `useFetch` hook ignores stale responses to avoid race conditions
 
+## Admin Login Credentials
+- Email: rashmi@test.com
+- Password: secret123
+
 ## Author
 Rashmi KS
