@@ -2,8 +2,8 @@
 
 React storefront and admin panel for the E-Commerce project.
 
-- **Live app:** https://YOUR-APP.vercel.app
-- **Backend repo:** https://github.com/YOUR-USERNAME/ecommerce-backend
+- **Live app:** https://sage-sopapillas-800d64.netlify.app/
+- **Backend repo:** https://dashboard.render.com/web/srv-dc8i7ivlot8c73asflq0/deploys
 
 > The backend runs on a free Render instance, so the first load after a quiet period can take about a minute.
 
@@ -50,12 +50,6 @@ src/
 - Route guards for logged-in users, guests, and admins (the backend enforces roles as well)
 - Server is the source of truth for cart totals and order prices
 - `useFetch` hook ignores stale responses to avoid race conditions
-
-## Screenshots
-Add images to `docs/screenshots/` and link them here.
-
-## Deployment
-Hosted on Vercel. Set `VITE_API_URL` before building. `vercel.json` rewrites all routes to `index.html` so deep links work.
 
 ## Author
 Rashmi KS
